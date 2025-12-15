@@ -1,10 +1,10 @@
-**English** | [简体中文](./Home_zh.md)
+**English** | [简体中文](./Home_zh)
 
 # Ultimate Scaler Wiki
 
 Welcome to Ultimate Scaler's Knowledge Bases and Resource Center. This wiki is intended to provide all the technical information about this mod and to be a reference for the far lands and distance effects in Minecraft.
 
-> Tip: This project is in the process of refactoring 🛠️. We're modernizing our codebase and collaboration processes to build a more robust and open project ecosystem. [Click here for details on refactoring] (./Project/Refactoring.md)
+> Tip: This project is in the process of refactoring 🛠️. We're modernizing our codebase and collaboration processes to build a more robust and open project ecosystem. [Click here for details on refactoring](./Project/Refactoring)
 
 ---
 
