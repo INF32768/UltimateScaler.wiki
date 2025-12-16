@@ -24,7 +24,7 @@ This document records the comprehensive refactoring plan for the Ultimate Scaler
 | **1. Version Control and Collaboration Workflow** | **In Progress** | - [x] Establish semantic commit and versioning standards<br>- [x] Adopt trunk-based development branching strategy<br>- [ ] Create Issues and Pull Request templates |
 | **2. Continuous Integration and Delivery**        | **In Progress** | - [x] Set up basic CI (AppVeyor)<br>- [x] Implement automatic release<br>- [x] Implement nightly builds<br>- [ ] Integrate automated testing                         |
 | **3. Project Documentation and Community**        | **In Progress** | - [x] Refactor README.md<br>- [x] Create Wiki homepage and this page<br>- [ ] Write CONTRIBUTING.md<br>- [ ] Create a contributor list                               |
-| **4. Code Quality and Architecture**              | **Planned**     | - [ ] Add doc comments for core code<br>- [ ] Replace obfuscation mapping table<br>- [ ] Standardize dependency management (Gradle)                                  |
+| **4. Code Quality and Architecture**              | **Planned**     | - [ ] Add doc comments for core code<br>- [ ] Replace obfuscation maps<br>- [ ] Standardize dependency management (Gradle)                                           |
 
 ## 💠 Background of the Refactoring
 
