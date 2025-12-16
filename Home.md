@@ -2,9 +2,9 @@
 
 # Ultimate Scaler Wiki
 
-Welcome to Ultimate Scaler's Knowledge Bases and Resource Center. This wiki is intended to provide all the technical information about this mod and to be a reference for the far lands and distance effects in Minecraft.
+Welcome to Ultimate Scaler's Knowledge Bases and Resource Center. This wiki is intended to provide all the technical information about this mod and to be a reference for **the far lands and distance effects in Minecraft**.
 
-> Tip: This project is in the process of refactoring 🛠️. We're modernizing our codebase and collaboration processes to build a more robust and open project ecosystem. [Click here for details on refactoring](./Project/Refactoring)
+> Tip: This project is in the process of **🛠️ refactoring**. We're modernizing our codebase and collaboration processes to build a more robust and open project ecosystem. [Click here for details on refactoring](./Project/Refactoring_zh)
 
 ---
 
@@ -24,9 +24,9 @@ More content under construction...
 
 Unless otherwise noted, this wiki content is licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported Version (CC BY-NC-SA 3.0)](https://creativecommons.org/licenses/by-nc-sa/3.0/)** license.
 
-This means that you are free to **share*** and **adapt** the content of this wiki, but must:
+This means that you are free to **share** and **adapt** the content of this wiki, but must:
 1. **Attribution**: Credit the original author (e.g., "From Ultimate Scaler Wiki").
 2. **Non-commercial use**: This wiki content may not be used for commercial purposes.
-3. ShareAlike: New works created from the content of this wiki must be released under the same CC BY-NC-SA 3.0 license.
+3. **ShareAlike**: New works created from the content of this wiki must be released under the same CC BY-NC-SA 3.0 license.
 
 This license was chosen to promote knowledge sharing while ensuring that the content remains open and the spirit of the original work continues. Some of the content is adapted from the Minecraft Wiki, which is also licensed under the CC BY-NC-SA 3.0 license.
