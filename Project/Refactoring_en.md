@@ -1,0 +1,41 @@
+**English** | [简体中文](./Refactoring_zh)
+
+# Refactoring in Progress: Modernizing the Project
+
+This document records the comprehensive refactoring plan for the Ultimate Scaler project starting from **November 2025**. The goal is to upgrade the project from a personal project to a **modern, sustainable, and collaborative open ecosystem compliant with current software development standards**.
+
+## 🎯 Motivation and Goals for Refactoring
+
+**Why Refactor?**
+- **Accumulated Technical Debt**: The old codebase is difficult to maintain and extend, hindering the introduction of new features.
+- **High Collaboration Barrier**: Lack of standardized processes makes it difficult for external contributors to participate.
+- **Cumbersome Release Process**: Manual operations are error-prone and do not provide a continuous integration experience.
+
+**Refactoring Goals:**
+1. **Standardization**: Establish clear rules for code commits, version management, and branching strategies.
+2. **Automation**: Improve CI/CD pipelines for building, testing, and releasing, freeing up productivity.
+3. **Documentation**: Enhance code comments, API documentation, and contributor guides.
+4. **Community Building**: Lower collaboration barriers and foster a healthy contributor ecosystem.
+
+## 📋 Scope and Core Tasks of Refactoring
+
+| Module                                            | Status          | Details/Subtasks                                                                                                                                                     |
+|:--------------------------------------------------|:----------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **1. Version Control and Collaboration Workflow** | **In Progress** | - [x] Establish semantic commit and versioning standards<br>- [x] Adopt trunk-based development branching strategy<br>- [ ] Create Issues and Pull Request templates |
+| **2. Continuous Integration and Delivery**        | **In Progress** | - [x] Set up basic CI (AppVeyor)<br>- [x] Implement automatic release<br>- [x] Implement nightly builds<br>- [ ] Integrate automated testing                         |
+| **3. Project Documentation and Community**        | **In Progress** | - [x] Refactor README.md<br>- [x] Create Wiki homepage and this page<br>- [ ] Write CONTRIBUTING.md<br>- [ ] Create a contributor list                               |
+| **4. Code Quality and Architecture**              | **Planned**     | - [ ] Add doc comments for core code<br>- [ ] Replace obfuscation mapping table<br>- [ ] Standardize dependency management (Gradle)                                  |
+
+## 💠 Background of the Refactoring
+
+Since I (INF32768, the author of this mod) lack software engineering practice, this project has been based on my “intuitive” ideas for commits and version releases since its inception. This resulted in pitfalls like **big bang commits**, making the codebase difficult to maintain and extend.
+
+About three and a half months ago, after releasing a stable version, I hit the pause button. The reason was simple: I needed rest and had to cope with the new semester.
+
+It was during this “interval period” that I had the chance to reflect. Through communication and learning, I encountered modern software engineering practices like **atomic commits** and **trunk-based development**. I realized that while the old workflow “worked”, it posed significant risks in code traceability, collaboration norms, and long-term maintenance. **Rather than waiting for problems to erupt, it's better to proactively upgrade.**
+
+Refactoring during a stable period of the project minimizes costs while maximizing benefits. It’s like replacing the engine of a ship while it’s sailing, just to allow it to voyage further into the future.
+
+Therefore, I decided to launch the refactoring plan for the Ultimate Scaler project and use it as a declaration for the project’s update revival. May the Ultimate Scaler project, after refactoring, become a more standardized, sustainable, and collaborative open-source project.
+
+> For the official announcement about the start of the refactoring, see [Ultimate Scaler: Refactoring Workflow – A New Chapter Begins (BiliBili, Chinese)](https://www.bilibili.com/opus/1138383070417649667)
