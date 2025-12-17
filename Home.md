@@ -22,7 +22,7 @@ More content under construction...
 
 ## 📜 Copyright & License Notice
 
-Unless otherwise noted, this wiki content is licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported Version (CC BY-NC-SA 3.0)](https://creativecommons.org/licenses/by-nc-sa/3.0/)** license.
+Unless otherwise noted, this wiki content is licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported Version (CC BY-NC-SA 3.0)](https://creativecommons.org/licenses/by-nc-sa/3.0/) license.
 
 This means that you are free to **share** and **adapt** the content of this wiki, but must:
 1. **Attribution**: Credit the original author (e.g., "From Ultimate Scaler Wiki").
