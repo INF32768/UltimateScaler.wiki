@@ -10,7 +10,22 @@ Welcome to Ultimate Scaler's Knowledge Bases and Resource Center. This wiki is i
 
 ## 📚 Main Content
 
-More content under construction...
+### Usage and Configuration
+
+More content is under construction...
+
+### Development and Contribution Guide
+
+More content is under construction...
+
+### Project Management and Planning
+
+- [Refactoring in Progress](Project_Refactoring_en) - Detailed plans, progress, and roadmap for modernizing the current project
+- [Update Roadmap](Project_Roadmap_en) - Future version update plans for the project
+
+### Minecraft Reference Materials
+
+More content is under construction...
 
 ---
 
