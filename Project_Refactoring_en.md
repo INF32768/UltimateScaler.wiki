@@ -19,12 +19,12 @@ This document records the comprehensive refactoring plan for the Ultimate Scaler
 
 ## 📋 Scope and Core Tasks of Refactoring
 
-| Module                                            | Status          | Details/Subtasks                                                                                                                                                     |
-|:--------------------------------------------------|:----------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **1. Version Control and Collaboration Workflow** | **In Progress** | - [x] Establish semantic commit and versioning standards<br>- [x] Adopt trunk-based development branching strategy<br>- [ ] Create Issues and Pull Request templates |
-| **2. Continuous Integration and Delivery**        | **In Progress** | - [x] Set up basic CI (AppVeyor)<br>- [x] Implement automatic release<br>- [x] Implement nightly builds<br>- [ ] Integrate automated testing                         |
-| **3. Project Documentation and Community**        | **Completed**   | - [x] Refactor README.md<br>- [x] Create Wiki homepage and this page<br>- [x] Write CONTRIBUTING.md<br>- [x] Create a contributor list                               |
-| **4. Code Quality and Architecture**              | **Planned**     | - [ ] Add doc comments for core code<br>- [ ] Replace obfuscation maps<br>- [ ] Standardize dependency management (Gradle)                                           |
+| Module                                            | Status                  | Details/Subtasks                                                                                                                                                     |
+|:--------------------------------------------------|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **1. Version Control and Collaboration Workflow** | **Completed**           | - [x] Establish semantic commit and versioning standards<br>- [x] Adopt trunk-based development branching strategy<br>- [ ] Create Issues and Pull Request templates |
+| **2. Continuous Integration and Delivery**        | **Basically Completed** | - [x] Set up basic CI (AppVeyor)<br>- [x] Implement automatic release<br>- [x] Implement nightly builds<br>- [ ] Integrate automated testing (temporarily put aside) |
+| **3. Project Documentation and Community**        | **Completed**           | - [x] Refactor README.md<br>- [x] Create Wiki homepage and this page<br>- [x] Write CONTRIBUTING.md<br>- [x] Create a contributor list                               |
+| **4. Code Quality and Architecture**              | **In Progress**         | - [ ] Add doc comments for core code<br>- [ ] Replace obfuscation maps<br>- [ ] Standardize dependency management (Gradle)<br>- [ ] Reorganize configuration menu    |
 
 ## 💠 Background of the Refactoring
 
