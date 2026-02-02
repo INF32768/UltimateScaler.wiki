@@ -16,7 +16,7 @@
 
 ### 开发与贡献指南
 
-更多内容正在建设中...
+- [贡献指南](https://github.com/INF32768/UltimateScaler/blob/main/docs/CONTRIBUTING_CN.md)：如何提交 Issue、发起 Pull Request 以及参与项目协作
 
 ### 项目管理与规划
 
