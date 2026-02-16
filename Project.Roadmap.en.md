@@ -1,3 +1,5 @@
+**English** | [简体中文](Project.Roadmap.zh)
+
 # Project roadmap
 
 This document outlines the future direction, feature planning, and release goals for the Ultimate Scaler project. The roadmap is dynamically adjusted based on community feedback and project progress.

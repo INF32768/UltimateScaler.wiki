@@ -1,4 +1,4 @@
-**English** | [简体中文](./Project.Refactoring.zh)
+**English** | [简体中文](Project.Refactoring.zh)
 
 # Refactoring in Progress: Modernizing the Project
 

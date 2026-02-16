@@ -1,3 +1,5 @@
+[English](Project.Roadmap.en) | **简体中文**
+
 # 项目路线图
 
 本文档概述了 Ultimate Scaler 项目的未来发展方向、功能规划与版本目标。路线图会根据社区反馈和项目进展动态调整。

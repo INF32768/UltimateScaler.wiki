@@ -1,4 +1,4 @@
-[English](./Home) | **简体中文**
+[English](Home) | **简体中文**
 
 # Ultimate Scaler Wiki
 
