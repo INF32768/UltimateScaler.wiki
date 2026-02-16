@@ -1,7 +1,7 @@
 ## Wiki 导航 | Navigation
 
-**🏠 [首页](Home_zh) | [Home](Home)**
+**🏠 [首页](Home.zh) | [Home](Home)**
 
 **📈 项目治理 | Project Management**
-- [重构进行时](Project_Refactoring_zh) | [Refactoring in Progress](Project_Refactoring_en)
-- [更新路线图](Project_Roadmap_zh) | [Update Roadmap](Project_Roadmap_en)
+- [重构进行时](Project.Refactoring.zh) | [Refactoring in Progress](Project.Refactoring.en)
+- [更新路线图](Project.Roadmap.zh) | [Update Roadmap](Project.Roadmap.en)
