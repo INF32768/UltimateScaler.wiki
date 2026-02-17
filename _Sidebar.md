@@ -5,3 +5,7 @@
 **📈 项目治理 | Project Management**
 - [重构进行时](Project.Refactoring.zh) | [Refactoring in Progress](Project.Refactoring.en)
 - [更新路线图](Project.Roadmap.zh) | [Update Roadmap](Project.Roadmap.en)
+
+**📚 参考资料 | References**
+
+- [maintainPrecision 方法](Reference.MaintainPrecision.zh) | [maintainPrecision method](Reference.MaintainPrecision.en)
