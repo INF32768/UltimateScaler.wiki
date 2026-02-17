@@ -32,6 +32,8 @@ By default, the functions with higher priority will be ranked first
   - When entering a world, if the player's arbitrary coordinates are illegal values such as `Inf` `NaN`, etc., it is not possible to enter the world, which is an artificial limitation. This feature will provide a toggle that, when turned on, will remove this checksum, allowing players with illegal coordinates to enter the save.
 - Displays oversized values in the debug screen as scientific notation
   - Extremely large values in coordinates and the Noise Router that can be generated due to noise overflow are displayed as scientific notation values represented by `E`.
+- Copy terrain coordinates with one click
+  - Use a command or shortcut key to copy the current terrain coordinates to the clipboard, making it easy to paste them elsewhere.
 - Disable specified noise
   - An array of strings will be added to the configuration that the user can fill in with the noise IDs, which will return 0 when sampled.
 - New command: `ultimatescaler noise_info`
