@@ -2,7 +2,6 @@
 
 # maintainPrecision 方法
 
-<span title="1233456">abc</span>
 _注：本文中用到的各标识符均采用 Fabric Yarn 映射名。_
 
 `maintainPrecision` 是 Minecraft Java 版服务端中的一个实用方法，它用于在噪声采样时防止采样坐标过大导致溢出。
