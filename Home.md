@@ -25,7 +25,7 @@ More content is under construction...
 
 ### Minecraft Reference Materials
 
-More content is under construction...
+- [maintainPrecision method](Reference.MaintainPrecision.en) - Introduces the principles, implementation, analysis, and custom modifications of the `maintainPrecision` method
 
 ---
 

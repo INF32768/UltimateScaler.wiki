@@ -25,7 +25,7 @@
 
 ### Minecraft 参考资料
 
-更多内容正在建设中...
+- [maintainPrecision 方法](Reference.MaintainPrecision.zh) - 介绍了 `maintainPrecision` 方法的原理、实现、分析、魔改等内容
 
 ---
 
