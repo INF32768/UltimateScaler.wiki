@@ -12,7 +12,7 @@ Welcome to Ultimate Scaler's Knowledge Bases and Resource Center. This wiki is i
 
 ### Usage and Configuration
 
-More content is under construction...
+- [World Offset and Scaling](UserGuide.OffsetAndScaling.en) - Explains the principles, configuration methods, and supported content of the offset and scaling features
 
 ### Development and Contribution Guide
 
