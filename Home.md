@@ -16,7 +16,7 @@ More content is under construction...
 
 ### Development and Contribution Guide
 
-- [Contribution Guide](https://github.com/INF32768/UltimateScaler/blob/main/docs/CONTRIBUTING.md): How to submit an Issue, create a Pull Request, and participate in project collaboration
+- [Contribution Guide](https://github.com/INF32768/UltimateScaler/blob/main/docs/CONTRIBUTING.md) - How to submit an Issue, create a Pull Request, and participate in project collaboration
 
 ### Project Management and Planning
 
