@@ -3,6 +3,7 @@
 **🏠 [首页](Home.zh) | [Home](Home)**
 
 **🧭 用户指南 | User Guide**
+- [配置全解](UserGuide.Configuration.zh) | [Configuration Reference](UserGuide.Configuration.en)
 - [缩放与偏移功能详解](UserGuide.OffsetAndScaling.zh) | [World Offset and Scaling](UserGuide.OffsetAndScaling.en)
 
 **📈 项目治理 | Project Management**

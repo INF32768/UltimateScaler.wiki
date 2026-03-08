@@ -12,6 +12,7 @@
 
 ### 使用与配置
 
+- [配置全解](UserGuide.Configuration.zh) - Ultimate Scaler 配置系统的完整技术参考和指南
 - [缩放与偏移功能详解](UserGuide.OffsetAndScaling.zh) - 介绍了偏移与缩放功能的原理、配置方法、支持的生成内容等内容
 
 ### 开发与贡献指南
