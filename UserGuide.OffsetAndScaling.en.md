@@ -15,6 +15,8 @@ Offset and scaling need to be configured in the configuration file. In the confi
 
 Additionally, the "BigInteger Rewrite" and "Extra Y-axis offset" mentioned below have independent configuration items, with fields as follows: `bigIntegerRewrite` and `extraYOffset`.
 
+For details on how to configure, please refer to [Configuration Reference](UserGuide.Configuration.en).
+
 ## Principle
 
 First, we need to introduce a concept—**"World Generation Coordinates"** (referred to as "generation coordinates" or "terrain coordinates"), which is distinct from the common "world coordinates".

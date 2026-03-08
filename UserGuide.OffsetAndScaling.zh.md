@@ -15,6 +15,8 @@
 
 此外，下文提到的“BigInteger 重写”及“Y 轴扩展偏移”均有独立的配置项，字段分别为 `bigIntegerRewrite` 和 `extraYOffset`。
 
+关于具体如何配置，请参阅[配置全解](UserGuide.Configuration.zh)。
+
 ## 原理
 
 首先，我们要引入一个概念——**“世界生成坐标”**（简称“生成坐标”或“地形坐标”），区别于常见的“世界坐标”。
