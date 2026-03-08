@@ -106,7 +106,7 @@ Based on the value of the `config.farLandsPos` configuration option, we can choo
   - `divisor` <= 1.0e-15: Terrain undulations slowly begin to recover. The smaller the value, the closer the terrain gets to normal, and the far lands' position approaches the "normal" location of the `BETA` option.  
   - `divisor` = 0: The generated terrain (including far lands) is identical to the `BETA` option. This occurs because the return value of `lfloor` multiplied by `divisor` (which is 0) always results in 0, so the input minus 0 remains the input, effectively making it no different from the `BETA` option.  
 
-### Limiting the Return Value Range  
+### Limiting the Return Value Range
 
 When `config.limitReturnValue` is set to `true`, we can restrict the return value range of this method based on the value of `config.maxNoiseLogarithmValue` (hereafter referred to as `maxLog`). This feature is designed to prevent the generation of fringe lands.  
 
