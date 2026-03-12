@@ -73,6 +73,7 @@
 - `maintainPrecisionCustomDivisor`：maintainPrecision方法除数
   - 类型：`double`
   - 默认值：`3.3554432E7D`
+  - 需要：`farLandsPos == "CUSTOM"`
 
   若 `farLandsPos` 为 `CUSTOM`，则可以通过此配置项来设置除数。详见上文。
 
@@ -87,6 +88,7 @@
 - `maxNoiseLogarithmValue`：最大返回值（10^n）
   - 类型：`int`
   - 默认值：`7`
+  - 需要：`limitReturnValue == true`
 
   若 `limitReturnValue` 开启，则会限制 `maintainPrecision` 方法的返回值范围，使其绝对值不超过 `10^maxNoiseLogarithmValue`。
 
@@ -114,6 +116,7 @@
 - `replaceDefaultFluid` / `replaceDefaultFluidBlock`：替换默认流体
   - 类型：`boolean` / `String`
   - 默认值：`false` / `"minecraft:air"`
+  - 需要：无 / `replaceDefaultFluid == true`
 
   若 `replaceDefaultFluid` 开启，则将各维度的默认流体（主世界的水和下界的熔岩）替换成 `replaceDefaultFluidBlock`，通常替换成空气，以防止流体过多导致游戏卡顿。目前仅能替换海洋和含水层中的流体。
 
@@ -144,6 +147,7 @@
   - `replaceUndergroundLava` / `replaceUndergroundLavaBlock`：替换地底熔岩
     - 类型：`boolean` / `String`
     - 默认值：`false` / `"minecraft:air"`
+    - 需要：无 / `replaceUndergroundLava == true`
 
     在生成含水层时，所有位置高度低于 -54 并且低于本维度的海平面高度的空气都会被填充为熔岩（坐标和填充的方块都是硬编码的），这些熔岩被称为地底熔岩。
 

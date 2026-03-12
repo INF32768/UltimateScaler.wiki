@@ -71,6 +71,7 @@ Listed in the default order as they appear in the configuration screen. Each ite
 - `maintainPrecisionCustomDivisor`: maintainPrecision divisor
     - Type: `double`
     - Default: `3.3554432E7D`
+    - Requires: `farLandsPos == "CUSTOM"`
 
   If `farLandsPos` is set to `CUSTOM`, this option sets the divisor. See above for details.
 
@@ -83,6 +84,7 @@ Listed in the default order as they appear in the configuration screen. Each ite
 - `maxNoiseLogarithmValue`: Max return value of the method (10^n)
     - Type: `int`
     - Default: `7`
+    - Requires: `limitReturnValue == true`
 
   If `limitReturnValue` is enabled, this limits the absolute value of the `maintainPrecision` method's return value to not exceed `10^maxNoiseLogarithmValue`.
 
@@ -107,6 +109,7 @@ Listed in the default order as they appear in the configuration screen. Each ite
 - `replaceDefaultFluid` / `replaceDefaultFluidBlock`: Replace Default Fluid
     - Type: `boolean` / `String`
     - Default: `false` / `"minecraft:air"`
+    - Requires: None / `replaceDefaultFluid == true`
 
   If `replaceDefaultFluid` is enabled, the default fluid in each dimension (water in the Overworld, lava in the Nether) is replaced with the block specified in `replaceDefaultFluidBlock`. This is commonly set to air to prevent excessive fluid generation from causing lag. Currently, this only replaces fluids in oceans and aquifers.
 
@@ -135,6 +138,7 @@ Listed in the default order as they appear in the configuration screen. Each ite
 - `replaceUndergroundLava` / `replaceUndergroundLavaBlock`: Replace Underground Lava
     - Type: `boolean` / `String`
     - Default: `false` / `"minecraft:air"`
+    - Requires: None / `replaceUndergroundLava == true`
 
   During aquifer generation, air blocks below Y=-54 *and* below the dimension's sea level are filled with lava. This lava is referred to as "underground lava". Both the coordinates and the filled block are hardcoded.
 
