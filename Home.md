@@ -14,6 +14,7 @@ Welcome to Ultimate Scaler's Knowledge Bases and Resource Center. This wiki is i
 
 - [Configuration Reference](UserGuide.Configuration.en) - Complete technical reference for the Ultimate Scaler configuration system
 - [World Offset and Scaling](UserGuide.OffsetAndScaling.en) - Explains the principles, configuration methods, and supported content of the offset and scaling features
+- [/locate pos](UserGuide.LocatePosCommand.en) - A detailed guide on the usage of the new `locate pos` command in this mod
 
 ### Development and Contribution Guide
 
