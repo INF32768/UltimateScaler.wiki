@@ -16,14 +16,7 @@ public static double maintainPrecision(double value) {
 }
 ```
 
-Here, `MathHelper.lfloor` is a method for floor rounding, implemented as follows:  
-
-```java
-public static long lfloor(double value) {
-        long l = (long)value;
-        return value < (double)l ? l - 1L : l;
-}
-```
+Among them, `MathHelper.lfloor` is a method used for rounding down. Its parameter is of type `double`, and it returns a value of type `long`, following the **saturated overflow** rule (if the input value is greater than `Long.MAX_VALUE`, it returns `Long.MAX_VALUE`, and similarly for the minimum value).
 
 ## Analysis  
 

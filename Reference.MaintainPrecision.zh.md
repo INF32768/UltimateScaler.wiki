@@ -16,14 +16,7 @@ public static double maintainPrecision(double value) {
 }
 ```
 
-其中，`MathHelper.lfloor` 是一个用于向下取整的方法，其源码如下：
-
-```java
-public static long lfloor(double value) {
-        long l = (long)value;
-        return value < (double)l ? l - 1L : l;
-}
-```
+其中，`MathHelper.lfloor` 是一个用于向下取整的方法，参数为 `double` 类型，返回值为 `long` 类型，遵循**饱和溢出**规则（若输入值大于 `Long.MAX_VALUE`，则返回 `Long.MAX_VALUE`，最小值同理）。 
 
 ## 解析
 
