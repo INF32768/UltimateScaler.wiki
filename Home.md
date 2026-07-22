@@ -2,9 +2,11 @@
 
 # Ultimate Scaler Wiki
 
-Welcome to Ultimate Scaler's Knowledge Bases and Resource Center. This wiki is intended to provide all the technical information about this mod and to be a reference for **the far lands and distance effects in Minecraft**.
+Welcome to Ultimate Scaler's Knowledge Bases and Resource Center. This wiki is intended to provide all the technical
+information about this mod and to be a reference for **the far lands and distance effects in Minecraft**.
 
-> Tip: This project is in the process of **🛠️ refactoring**. We're modernizing our codebase and collaboration processes to build a more robust and open project ecosystem. [Click here for details on refactoring](Project.Refactoring.zh)
+> Tip: This project is in the process of **🛠️ refactoring**. We're modernizing our codebase and collaboration processes
+> to build a more robust and open project ecosystem. [Click here for details on refactoring](Project.Refactoring.zh)
 
 ---
 
@@ -12,22 +14,28 @@ Welcome to Ultimate Scaler's Knowledge Bases and Resource Center. This wiki is i
 
 ### Usage and Configuration
 
-- [Configuration Reference](UserGuide.Configuration.en) - Complete technical reference for the Ultimate Scaler configuration system
-- [World Offset and Scaling](UserGuide.OffsetAndScaling.en) - Explains the principles, configuration methods, and supported content of the offset and scaling features
-- [/locate pos](UserGuide.LocatePosCommand.en) - A detailed guide on the usage of the new `locate pos` command in this mod
+- [Configuration Reference](UserGuide.Configuration.en) - Complete technical reference for the Ultimate Scaler
+  configuration system
+- [World Offset and Scaling](UserGuide.OffsetAndScaling.en) - Explains the principles, configuration methods, and
+  supported content of the offset and scaling features
+- [/locate pos](UserGuide.LocatePosCommand.en) - A detailed guide on the usage of the new `locate pos` command in this
+  mod
 
 ### Development and Contribution Guide
 
-- [Contribution Guide](https://github.com/INF32768/UltimateScaler/blob/main/docs/CONTRIBUTING.md) - How to submit an Issue, create a Pull Request, and participate in project collaboration
+- [Contribution Guide](https://github.com/INF32768/UltimateScaler/blob/main/docs/CONTRIBUTING.md) - How to submit an
+  Issue, create a Pull Request, and participate in project collaboration
 
 ### Project Management and Planning
 
-- [Refactoring in Progress](Project.Refactoring.en) - Detailed plans, progress, and roadmap for modernizing the current project
+- [Refactoring in Progress](Project.Refactoring.en) - Detailed plans, progress, and roadmap for modernizing the current
+  project
 - [Update Roadmap](Project.Roadmap.en) - Future version update plans for the project
 
 ### Minecraft Reference Materials
 
-- [maintainPrecision method](Reference.MaintainPrecision.en) - Introduces the principles, implementation, analysis, and custom modifications of the `maintainPrecision` method
+- [maintainPrecision method](Reference.MaintainPrecision.en) - Introduces the principles, implementation, analysis, and
+  custom modifications of the `maintainPrecision` method
 
 ---
 
@@ -39,11 +47,17 @@ Welcome to Ultimate Scaler's Knowledge Bases and Resource Center. This wiki is i
 
 ## 📜 Copyright & License Notice
 
-Unless otherwise noted, this wiki content is licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported Version (CC BY-NC-SA 3.0)](https://creativecommons.org/licenses/by-nc-sa/3.0/) license.
+Unless otherwise noted, this wiki content is licensed
+under [Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported Version (CC BY-NC-SA 3.0)](https://creativecommons.org/licenses/by-nc-sa/3.0/)
+license.
 
 This means that you are free to **share** and **adapt** the content of this wiki, but must:
+
 1. **Attribution**: Credit the original author (e.g., "From Ultimate Scaler Wiki").
 2. **Non-commercial use**: This wiki content may not be used for commercial purposes.
-3. **ShareAlike**: New works created from the content of this wiki must be released under the same CC BY-NC-SA 3.0 license.
+3. **ShareAlike**: New works created from the content of this wiki must be released under the same CC BY-NC-SA 3.0
+   license.
 
-This license was chosen to promote knowledge sharing while ensuring that the content remains open and the spirit of the original work continues. Some of the content is adapted from the Minecraft Wiki, which is also licensed under the CC BY-NC-SA 3.0 license.
+This license was chosen to promote knowledge sharing while ensuring that the content remains open and the spirit of the
+original work continues. Some of the content is adapted from the Minecraft Wiki, which is also licensed under the CC
+BY-NC-SA 3.0 license.
