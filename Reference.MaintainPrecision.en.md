@@ -113,3 +113,16 @@ When `config.limitReturnValue` is set to `true`, we can restrict the return valu
 Principle: After processing the input value through the "shifting the far lands" step, the result is expressed in scientific notation, and its exponent is extracted. If the exponent exceeds `maxLog`, it is capped at `maxLog`, and the return value is computed by multiplying the coefficient with 10 raised to the capped exponent. The advantage of this approach is that the growth trend of the return value remains consistent with the input value (ignoring abrupt changes). ~~Who on earth wrote this method? A simple clamp would suffice, and the issues caused by abrupt changes in the return value far outweigh any benefits of maintaining consistent growth trends. This needs to be replaced as soon as possible!~~  
 
 Testing has revealed that setting `maxLog` less than or equal to 26 prevents the generation of fringe lands, while values less than or equal to 9 prevent noise overflow (i.e., the far lands no longer generate). Excessively small values can also cause issues with normal terrain, similar to the problems caused by an overly small `divisor` as described earlier.
+
+---
+
+## Appendix
+
+### A1. Mappings Comparison
+
+| Type   | Mojmap                                               | Yarn                                                   |
+|--------|------------------------------------------------------|--------------------------------------------------------|
+| Class  | net.minecraft.world.level.levelgen.synth.PerlinNoise | net.minecraft.util.math.noise.OctavePerlinNoiseSampler |
+| Method | PerlinNoise.wrap(double)                             | OctavePerlinNoiseSampler.maintainPrecision(double)     |
+| Class  | net.minecraft.util.Mth                               | net.minecraft.util.math.MathHelper                     |
+| Method | Mth.lfloor(double)                                   | MathHelper.lfloor(double)                              |
