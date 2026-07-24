@@ -20,6 +20,7 @@ information about this mod and to be a reference for **the far lands and distanc
   supported content of the Worldgen Reposition functionality
 - [/locate pos](UserGuide.LocatePosCommand.en) - A detailed guide on the usage of the new `locate pos` command in this
   mod
+- [FAQ](UserGuide.FAQ.en) - Have any questions about the mod? Feel free to check here
 
 ### Development and Contribution Guide
 

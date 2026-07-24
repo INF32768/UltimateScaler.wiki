@@ -7,6 +7,7 @@
 - [配置全解](UserGuide.Configuration.zh) | [Configuration Reference](UserGuide.Configuration.en)
 - [世界重定位功能详解](UserGuide.WorldgenReposition.zh) | [Worldgen Reposition](UserGuide.WorldgenReposition.en)
 - [命令/locate pos](UserGuide.LocatePosCommand.zh) | [/locate pos](UserGuide.LocatePosCommand.en)
+- [常见问题](UserGuide.FAQ.zh) | [FAQ](UserGuide.FAQ.en)
 
 **📈 项目治理 | Project Management**
 

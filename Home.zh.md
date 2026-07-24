@@ -17,6 +17,7 @@
 - [配置全解](UserGuide.Configuration.zh) - Ultimate Scaler 配置系统的完整技术参考和指南
 - [世界生成重定位功能详解](UserGuide.WorldgenReposition.zh) - 介绍了世界生成重定位（偏移与缩放）功能的原理、配置方法、支持的生成内容等内容
 - [命令/locate pos](UserGuide.LocatePosCommand.zh) - 本模组新增的 `locate pos` 命令的详细用法说明
+- [常见问题](UserGuide.FAQ.zh) - 对模组的任何方面有疑问？欢迎来此查阅
 
 ### 开发与贡献指南
 
