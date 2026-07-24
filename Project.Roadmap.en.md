@@ -12,7 +12,7 @@ roadmap is dynamically adjusted based on community feedback and project progress
 - v1.0 (future): **"Precision Revolution"**. Completely rewrite the terrain generator with BigInteger/BigDecimal to
   achieve mathematically perfect accuracy while supporting offsets for all generated features (structures, features,
   etc.).
-- v2.0 (vision): **"Dimensional Breakout"**. Explore breaking through hard limits such as integer limits and
+- v?.0 (envision): **"Dimensional Breakout"**. Explore breaking through hard limits such as integer limits and
   floating-point limits.
 
 ## 📅 Detailed planning
@@ -52,6 +52,22 @@ By default, the functions with higher priority will be ranked first
     - When entering a world, if the player's arbitrary coordinates are illegal values such as `Inf` `NaN`, etc., it is
       not possible to enter the world, which is an artificial limitation. This feature will provide a toggle that, when
       turned on, will remove this checksum, allowing players with illegal coordinates to enter the save.
+- Fix distant jigsaw block glitches
+    - When X/Z exceeds ±1073741824, jigsaw blocks can stop working due to division average overflow, breaking any
+      structures that rely on them. Turning on this option will fix this.
+- Fix crashes caused by invalid view frustum
+    - If any of the player's coordinates in `float` are non-finite, or the pitch exceeds about 40° when Y is very high,
+      the game client can freeze. Turning on this option will fix this.
+- Fix entity rendering crashes beyond Y-coordinate integer limits
+    - When the player's Y-coordinate exceeds ±2147483647, rendering any entity can freeze the game client. Turning on
+      this option will fix this.
+- Change the blended noise plane scale
+    - Blended noise (density function `minecraft:old_blended_noise`) multiplies coordinates by a specific hardcoded
+      constant when sampled — this is the plane scale. This option will provide input fields so users can adjust these
+      constants.
+- Remove float arguments input limits for commands
+    - In vanilla, float command arguments don’t allow players to input scientific notation with `E`, `Infinity`, `NaN`,
+      or other special values. Turning on this option removes this restriction.
 - Displays oversized values in the debug screen as scientific notation
     - Extremely large values in coordinates and the Noise Router that can be generated due to noise overflow are
       displayed as scientific notation values represented by `E`.
@@ -61,12 +77,21 @@ By default, the functions with higher priority will be ranked first
 - Disable specified noise
     - An array of strings will be added to the configuration that the user can fill in with the noise IDs, which will
       return 0 when sampled.
-- New command: `ultimatescaler noise_info`
-    - Enter a noise ID or definition to calculate and display the details of the noise (domain, frequency, overflow
-      location, etc.).
-- New command: `ultimatescaler smallest_int`
-    - Enter a double-precision floating-point number, calculate and display the smallest integer greater than or equal
-      to this value after rounding, useful for finding exact coordinates at large scales.
+- New Interactive Calculator: Noise Info
+    - Enter a noise ID or definition to calculate and display detailed info about the noise (range, frequency, overflow
+      positions, etc.).
+- New Interactive Calculator: Float Analysis
+    - Enter a float, choose the precision (`float` or `double`), and analyze its binary representation, neighboring
+      representable numbers, precision, exact math value, integer rounding range, etc. Very useful for studying distance
+      effects related to floating-point precision loss.
+- Fix Precision Loss of Snow at Long Distances
+    - According to [MC-192718](https://bugs.mojang.com/browse/MC/issues/MC-192718), temperatures in distant parts of the
+      world don’t work correctly because of floating-point precision loss, causing snow and ice to generate with sharp
+      edges. Enabling this option will fix this.
+- Fix Sound Precision Loss at Long Distances
+    - According to [MC-191170](https://bugs.mojang.com/browse/MC/issues/MC-191170), sounds originate from the wrong
+      places and may suddenly stop at long distances. This worsens when X/Z reaches ±268,435,456, making many sounds
+      increasingly inaudible. Enabling this option will fix this.
 - Simple communication between the client and the server
     - The server sends the scaling and offset data to the client, who can then view the real-time offset coordinates in
       the F3 menu, and the server owner can set this feature to be enabled in the configuration file.
@@ -74,12 +99,8 @@ By default, the functions with higher priority will be ranked first
 
 #### Optimization
 
-- Rewrite `locate pos`
-    - Change the name to `ultimatescaler offset_pos`
-    - Currently, coordinates are found based on the dichotomous method, but there is already a direct calculation method
-      based on the IEEE 754 specification. This is not only more efficient than the former, but also less prone to
-      problems, so it will be replaced.
-    - Allow the numeric parameter to be filled with `~` to represent the numeric value in the current configuration file
+- Change the `locate pos` command into an Interactive Calculator in the config screen (since a feature that’s barely
+  related to the current world shouldn’t really exist as a command)
 
 #### Porting
 
@@ -106,6 +127,9 @@ By default, the functions with higher priority will be ranked first
 
 ### Long-term planning
 
+- Bypass the 32-bit integer limit, 64-bit integer limit, single-precision floating-point number limit, and even
+  double-precision floating-point number limit in the world boundary, and the mod will probably change the name at that
+  time.
 - Added Bedrock Edition terrain generation algorithm
     - Also considering linking with existing mods.
 - Linked with the minimap mod to draw noise images on the map
