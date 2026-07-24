@@ -43,8 +43,8 @@ That is: **find the smallest integer coordinate `i` such that the value after re
 `p`.**
 
 > **Notes:**
-> - For a complete introduction to the world reposition features,
-    see [World Offset and Scaling Guide](UserGuide.OffsetAndScaling.en).
+> - For a complete introduction to the worldgen reposition features,
+    see [Worldgen Reposition Explanation](UserGuide.WorldgenReposition.en).
 > - This command operates on a **single-axis coordinate**, not a full 3D coordinate tuple. In Ultimate Scaler's system,
     the reposition for each axis (X, Y, Z) are completely independent, with no correlation between them. Forcing the
     computation into a 3D tuple would introduce unnecessary redundancy and confusion. If you need results for multiple

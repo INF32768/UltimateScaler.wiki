@@ -133,8 +133,8 @@ file, followed by the display name (if any) as shown in the GUI, separated by a 
   respectively (top to bottom in the UI). Any value provided must be a string that can be converted to a `BigDecimal`.
   Supported formats include plain numbers (e.g., `123.123`) and scientific notation (e.g., `1.23e4`).
 
-  For detailed information on world offset and scaling functionality, please refer
-  to [Offset and Scaling Explained](UserGuide.OffsetAndScaling.en).
+  For detailed information on worldgen reposition functionality, please refer
+  to [Worldgen Reposition Explanation](UserGuide.WorldgenReposition.en).
 
 - `replaceDefaultFluid` / `replaceDefaultFluidBlock`: Replace Default Fluid
     - Type: `boolean` / `String`
@@ -158,8 +158,8 @@ file, followed by the display name (if any) as shown in the GUI, separated by a 
 
   When enabled, it also changes the display format of the `TerrainXYZ` line in the debug screen, as described above.
 
-  For the specific impact of this option on offset and scaling functionality, please refer
-  to [Offset and Scaling Explained](UserGuide.OffsetAndScaling.en#precision-loss-and-biginteger-rewrite).
+  For the specific impact of this option on worldgen reposition functionality, please refer
+  to [Worldgen Reposition Explanation](UserGuide.WorldgenReposition.en#precision-loss-and-biginteger-rewrite).
 
 - `extraYOffset`: Extra Y-Axis Offset
     - Type: `boolean`
@@ -168,8 +168,8 @@ file, followed by the display name (if any) as shown in the GUI, separated by a 
   If enabled, allows offset and scaling functionality to affect more terrain generation algorithms that are closely
   related to the Y-axis, such as terrain height and sea level.
 
-  For the specific impact of this option on offset and scaling functionality, please refer
-  to [Offset and Scaling Explained](UserGuide.OffsetAndScaling.en#extra-y-axis-offset).
+  For the specific impact of this option on worldgen reposition functionality, please refer
+  to [Worldgen Reposition Explanation](UserGuide.WorldgenReposition.en#extra-y-axis-shift).
 
 - `replaceUndergroundLava` / `replaceUndergroundLavaBlock`: Replace Underground Lava
     - Type: `boolean` / `String`

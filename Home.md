@@ -16,8 +16,8 @@ information about this mod and to be a reference for **the far lands and distanc
 
 - [Configuration Reference](UserGuide.Configuration.en) - Complete technical reference for the Ultimate Scaler
   configuration system
-- [World Offset and Scaling](UserGuide.OffsetAndScaling.en) - Explains the principles, configuration methods, and
-  supported content of the offset and scaling features
+- [Worldgen Reposition](UserGuide.WorldgenReposition.en) - Explains the principles, configuration methods, and
+  supported content of the Worldgen Reposition functionality
 - [/locate pos](UserGuide.LocatePosCommand.en) - A detailed guide on the usage of the new `locate pos` command in this
   mod
 
