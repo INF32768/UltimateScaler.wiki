@@ -55,8 +55,3 @@
 
 此许可证的选择，旨在促进知识共享，同时确保内容的开放性与原著精神得以延续。部分内容改编自 Minecraft Wiki，该网站内容同样遵循
 CC BY-NC-SA 3.0 许可证。
-
----
-
-~~哦对了，如果你玩 **原神**
-，请点击[这里](https://t.bilibili.com/379602753?comment_on=1&comment_root_id=285024754913&share_tag=s_i&type=2#reply285024754913)~~
