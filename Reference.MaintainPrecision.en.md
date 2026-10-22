@@ -70,18 +70,19 @@ modification. Below is the modified source code of `maintainPrecision` from this
 
 ```java
 public static double maintainPrecision(double value) {
-    double result = switch (config.farLandsPos) {
+    // config = ConfigManager.getConfig()
+    double result = switch (config.worldGen.farLandsControl.farLandsPos) {
         case BETA -> value;
-        case RELEASE ->
-                Math.abs(value) > Long.MAX_VALUE ? value - Math.signum(value) * Long.MAX_VALUE : (value + 1.6777216E7D) % 3.3554432E7D - 1.6777216E7D;
+        case RELEASE -> {
+            long l = (long) value;
+            yield value - l + l % 16777216L;
+        }
         case REMOVED -> (value + 1.6777216E7D) % 3.3554432E7D - 1.6777216E7D;
-        case CUSTOM ->
-                value - (double) MathHelper.lfloor(value / config.maintainPrecisionCustomDivisor + (double) 0.5F) * config.maintainPrecisionCustomDivisor;
-        default ->
-                value - (double) MathHelper.lfloor(value / (double) 3.3554432E7F + (double) 0.5F) * (double) 3.3554432E7F;
+        case DEFAULT ->
+                value - (double) MathHelper.lfloor(value / config.worldGen.farLandsControl.customDivisor + (double) 0.5F) * config.worldGen.farLandsControl.customDivisor;
     };
-    if (config.limitReturnValue) {
-        result = Math.log10(Math.abs(result)) > config.maxNoiseLogarithmValue ? Math.pow(10, Math.log10(Math.abs(result)) - Math.floor(Math.log10(Math.abs(result)) - config.maxNoiseLogarithmValue)) * Math.signum(result) : result;
+    if (config.worldGen.farLandsControl.limitReturnValue) {
+        result = Math.log10(Math.abs(result)) > config.worldGen.farLandsControl.maxLogarithmValue ? Math.pow(10, Math.log10(Math.abs(result)) - Math.floor(Math.log10(Math.abs(result)) - config.worldGen.farLandsControl.maxLogarithmValue)) * Math.signum(result) : result;
     }
     return result;
 }
@@ -91,9 +92,9 @@ With this, we have implemented two features: **shifting the far lands** and **li
 
 ### Shifting the Far Lands
 
-Based on the value of the `config.farLandsPos` configuration option, we can choose to shift the location of the far
-lands (effectively altering the range of parameters that cause the method to overflow, referred to as the "parameter
-upper limit" below) without affecting normal terrain generation.
+Based on the value of the `config.worldGen.farLandsControl.farLandsPos` configuration option, we can choose to shift
+the location of the far lands (effectively altering the range of parameters that cause the method to overflow,
+referred to as the "parameter upper limit" below) without affecting normal terrain generation.
 
 - `BETA`: Similar to Java Edition Infdev 20100327 to Beta 1.7.3 and Bedrock Edition, the parameter upper limit is
   `Integer.MAX_VALUE`.
@@ -102,19 +103,15 @@ upper limit" below) without affecting normal terrain generation.
 
 - `RELEASE`: Similar to Java Edition Beta 1.8 to release 1.13.2, the parameter upper limit is `Long.MAX_VALUE`.
 
-  Principle: Based on the original implementation, if the absolute value of the input exceeds `Long.MAX_VALUE`, the
-  modulo effect is manually disabled, causing the return value to increase indefinitely with the input, eventually
-  leading to overflow. ~~This implementation seems somewhat unreliable and will be replaced in the future.~~
+  Principle: The input is converted to a `long`, and the result is reconstructed from the fractional part and the low
+  24 bits (`l % 16777216`). This reproduces the Beta 1.8–1.13.2 behavior. Once the input exceeds the `long` range, the
+  conversion saturates, the modulo effect is lost, and the return value grows indefinitely with the input, eventually
+  leading to overflow.
 
-- `DEFAULT`: Maintains the original implementation (corresponding to the `default` branch in the modified method).
-
-- `REMOVED`: Completely fixes the overflow issue in this method, thereby preventing the noise generator from
-  overflowing.
-
-  Principle: Replaces the pseudo-modulo operation (which could overflow) with a true modulo operation.
-
-- `CUSTOM`: Replaces the original `33554432D` with the configurable `config.maintainPrecisionCustomDivisor` (hereafter
-  referred to as `divisor`), allowing customization of the parameter upper limit.
+- `DEFAULT`: Maintains the original 1.14+ implementation. The divisor is read from
+  `config.worldGen.farLandsControl.customDivisor` (hereafter referred to as `divisor`) instead of being hardcoded. The
+  default value `33554432` reproduces the original behavior. The old `CUSTOM` option has been removed: selecting
+  `DEFAULT` and changing `divisor` is the equivalent.
 
   After modification, the method retains its original functionality, mathematically equivalent to
   `mod(value-divisor/2, divisor)-divisor/2`, but the parameter upper limit becomes 2^63 * `divisor` + 2^31.
@@ -142,11 +139,16 @@ upper limit" below) without affecting normal terrain generation.
       the return value of `lfloor` multiplied by `divisor` (which is 0) always results in 0, so the input minus 0
       remains the input, effectively making it no different from the `BETA` option.
 
+- `REMOVED`: Completely fixes the overflow issue in this method, thereby preventing the noise generator from
+  overflowing.
+
+  Principle: Replaces the pseudo-modulo operation (which could overflow) with a true modulo operation.
+
 ### Limiting the Return Value Range
 
-When `config.limitReturnValue` is set to `true`, we can restrict the return value range of this method based on the
-value of `config.maxNoiseLogarithmValue` (hereafter referred to as `maxLog`). This feature is designed to prevent the
-generation of fringe lands.
+When `config.worldGen.farLandsControl.limitReturnValue` is set to `true`, we can restrict the return value range of
+this method based on the value of `config.worldGen.farLandsControl.maxLogarithmValue` (hereafter referred to as
+`maxLog`). This feature is designed to prevent the generation of fringe lands.
 
 Principle: After processing the input value through the "shifting the far lands" step, the result is expressed in
 scientific notation, and its exponent is extracted. If the exponent exceeds `maxLog`, it is capped at `maxLog`, and the

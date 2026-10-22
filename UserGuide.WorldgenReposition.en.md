@@ -13,13 +13,12 @@ Worldgen reposition is one of the core features of this mod. It consists of two 
 
 ## Configuration
 
-Worldgen reposition needs to be configured in the configuration file. In the configuration screen, they are under "World
-Generation Settings" as "Global Coordinate Offset (X, Y, Z)" and "Global Coordinate Scale (X, Y, Z)". In the
-configuration file, they correspond to the `globalBigDecimalShift` and `globalBigDecimalScale` fields. The "shift" and
-"scaling factor" mentioned below refer to the specific values of these two configuration items.
+Worldgen reposition is configured under "World Generation Settings" → "Reposition" in the new configuration screen, as
+"Shift (X, Y, Z)" and "Scale (X, Y, Z)". In the configuration file they are `worldGen.reposition.shift` and
+`worldGen.reposition.scale`. The "shift" and "scaling factor" mentioned below refer to the values of these two options.
 
-Additionally, the "BigInteger Rewrite" and "Extra Y-axis Shift" mentioned below have independent configuration items,
-with fields as follows: `bigIntegerRewrite` and `extraYShift`.
+The "High Precision Mode" and "Extra Y-axis Effect" mentioned below are separate options:
+`worldGen.reposition.highPrecisionMode` and `worldGen.reposition.extendedYAxisEffect`.
 
 For details on how to configure, please refer to [Configuration Reference](UserGuide.Configuration.en).
 
@@ -73,12 +72,12 @@ direction (east).
     - `shift_B`
     - `shift`
     - `weird_scaled_sampler`
-    - `y_clamped_gradient` (requires Extra Y-axis Shift enabled)
-    - `end_island` (requires BigInteger Rewrite enabled)
+    - `y_clamped_gradient` (requires Extra Y-axis Effect enabled)
+    - `end_island` (requires High Precision Mode enabled)
 
-- Sea level and underground lava layers in each dimension (requires Extra Y-axis Shift enabled, currently buggy).
+- Sea level and underground lava layers in each dimension (requires Extra Y-axis Effect enabled, currently buggy).
 
-### Precision Loss and BigInteger Rewrite
+### Precision Loss and High Precision Mode
 
 Normally, the input values in the configuration items are first converted to double-precision floating-point numbers
 before being used in calculations. When the input values are large, precision loss can occur, most typically manifested
@@ -87,18 +86,18 @@ you find that no matter how you fine-tune them, you cannot move it to the correc
 generators use integer coordinate calculations, which are incompatible with floating-point shifts and scaling, making
 reposition impossible.
 
-Therefore, to solve this problem, the mod provides the BigInteger Rewrite function. When enabled, the mod converts
-coordinates and shift/scale input values into BigDecimal type and performs calculations using BigDecimal, thereby
-avoiding the aforementioned precision loss and shift inaccuracy issues. At the same time, those generators that use
-integer calculations will automatically switch to the BigInteger Rewrite calculation method, making them compatible with
-worldgen reposition.
+Therefore, to solve this problem, the mod provides High Precision Mode. When enabled, the mod converts coordinates and
+shift/scale input values into BigDecimal type and performs calculations using BigDecimal, thereby avoiding the
+aforementioned precision loss and shift inaccuracy issues. At the same time, those generators that use integer
+calculations will automatically switch to the high-precision calculation path, making them compatible with worldgen
+reposition.
 
 However, please note that enabling this function will significantly increase CPU load and memory consumption, so it is
 recommended to enable it only when necessary (e.g., when the absolute shift value exceeds 2^53).
 
-### Extra Y-axis Shift
+### Extra Y-axis Effect
 
-Extra Y-axis Shift is another feature of the mod that allows the scaling and shift functions to affect the density
+Extra Y-axis Effect is another feature of the mod that allows the scaling and shift functions to affect the density
 function `y_clamped_gradient`, as well as the Y-coordinates of sea level and underground lava layers in each dimension.
 Simply put, when this function is enabled, the overall altitude of terrain and the height range of cave generation will
 be affected by shift and scaling.

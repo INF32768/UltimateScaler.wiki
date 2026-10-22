@@ -56,18 +56,19 @@ _`maintainPrecision` 方法溢出时的函数图象，注意图象靠近原点�
 
 ```java
 public static double maintainPrecision(double value) {
-    double result = switch (config.farLandsPos) {
+    // config = ConfigManager.getConfig()
+    double result = switch (config.worldGen.farLandsControl.farLandsPos) {
         case BETA -> value;
-        case RELEASE ->
-                Math.abs(value) > Long.MAX_VALUE ? value - Math.signum(value) * Long.MAX_VALUE : (value + 1.6777216E7D) % 3.3554432E7D - 1.6777216E7D;
+        case RELEASE -> {
+            long l = (long) value;
+            yield value - l + l % 16777216L;
+        }
         case REMOVED -> (value + 1.6777216E7D) % 3.3554432E7D - 1.6777216E7D;
-        case CUSTOM ->
-                value - (double) MathHelper.lfloor(value / config.maintainPrecisionCustomDivisor + (double) 0.5F) * config.maintainPrecisionCustomDivisor;
-        default ->
-                value - (double) MathHelper.lfloor(value / (double) 3.3554432E7F + (double) 0.5F) * (double) 3.3554432E7F;
+        case DEFAULT ->
+                value - (double) MathHelper.lfloor(value / config.worldGen.farLandsControl.customDivisor + (double) 0.5F) * config.worldGen.farLandsControl.customDivisor;
     };
-    if (config.limitReturnValue) {
-        result = Math.log10(Math.abs(result)) > config.maxNoiseLogarithmValue ? Math.pow(10, Math.log10(Math.abs(result)) - Math.floor(Math.log10(Math.abs(result)) - config.maxNoiseLogarithmValue)) * Math.signum(result) : result;
+    if (config.worldGen.farLandsControl.limitReturnValue) {
+        result = Math.log10(Math.abs(result)) > config.worldGen.farLandsControl.maxLogarithmValue ? Math.pow(10, Math.log10(Math.abs(result)) - Math.floor(Math.log10(Math.abs(result)) - config.worldGen.farLandsControl.maxLogarithmValue)) * Math.signum(result) : result;
     }
     return result;
 }
@@ -77,7 +78,7 @@ public static double maintainPrecision(double value) {
 
 ### 移动边境之地
 
-根据 `config.farLandsPos` 配置项的值，我们可以在不影响正常地形生成的情况下，选择移动边境之地的位置（实际上是更改了使这个方法溢出的参数的取值范围，即下文中的“参数取值上限”）。
+根据 `config.worldGen.farLandsControl.farLandsPos` 配置项的值，我们可以在不影响正常地形生成的情况下，选择移动边境之地的位置（实际上是更改了使这个方法溢出的参数的取值范围，即下文中的“参数取值上限”）。
 
 - `BETA`：类似 Java 版 Infdev 20100327 至 Beta 1.7.3 和基岩版，参数取值上限为 `Integer.MAX_VALUE`。
 
@@ -85,17 +86,11 @@ public static double maintainPrecision(double value) {
 
 - `RELEASE`：类似 Java 版 Beta 1.8 至正式版 1.13.2，参数取值上限为 `Long.MAX_VALUE`。
 
-  原理：在原实现的基础上，若输入值绝对值大于 `Long.MAX_VALUE`，则手动让求余功能失效，使得返回值随输入值增大而无限增大，最终溢出。
-  ~~此实现似乎有点不靠谱，将于未来替换。~~
+  原理：将输入值转换为 `long`，再由小数部分和低 24 位（`l % 16777216`）重建返回值，从而复现 Beta 1.8 至 1.13.2 的行为。当输入值超出 `long` 范围时，转换会饱和，求余效果失效，返回值随输入值增大而无限增大，最终溢出。
 
-- `DEFAULT`：维持原有实现（对应魔改方法中的 `default` 分支）。
-
-- `REMOVED`：彻底修复此方法的溢出问题，进而使噪声生成器不再溢出。
-
-  原理：将原本会溢出的伪求余替换为真正的求余。
-
-- `CUSTOM`：通过将原有实现中的 `33554432D` 替换为可配置的 `config.maintainPrecisionCustomDivisor`（下文简称 `divisor`
-  ），自定义参数取值上限。
+- `DEFAULT`：维持原有 1.14+ 实现。除数不再硬编码，而是从
+  `config.worldGen.farLandsControl.customDivisor`（下文简称 `divisor`）读取；默认值 `33554432` 可复现原有行为。旧版的
+  `CUSTOM` 选项已被移除，选择 `DEFAULT` 并修改 `divisor` 就等同于旧版的 `CUSTOM`。
 
   修改后，方法仍具有原有功能，数学上等价于 `mod(value-divisor/2, divisor)-divisor/2`，但参数取值上限变为 2^63 * `divisor` +
   2^31。此外，`divisor` 过大、过小或不是 2 的整数倍都会对正常地形生成造成影响，请看下文：
@@ -114,10 +109,14 @@ public static double maintainPrecision(double value) {
     - `divisor` = 0：此时生成的地形（包括边境之地）与 `BETA` 选项完全相同（正常地形与未修改的一致），这是 `lfloor` 方法的返回值乘上
       `divisor`（这里是 0）后总是为 0，随后输入值减去 0 后仍等于输入值，因此实际上与 `BETA` 选项的处理没有区别。
 
+- `REMOVED`：彻底修复此方法的溢出问题，进而使噪声生成器不再溢出。
+
+  原理：将原本会溢出的伪求余替换为真正的求余。
+
 ### 限制返回值范围
 
-在 `config.limitReturnValue` 为 `true` 时，我们可以根据 `config.maxNoiseLogarithmValue`（下文简称 `maxLog`）
-的值，限制此方法的返回值范围，设计用途是阻止边缘之地的生成。
+在 `config.worldGen.farLandsControl.limitReturnValue` 为 `true` 时，我们可以根据
+`config.worldGen.farLandsControl.maxLogarithmValue`（下文简称 `maxLog`）的值，限制此方法的返回值范围，设计用途是阻止边缘之地的生成。
 
 原理：在输入值经过上述“移动边境之地”的处理后，将结果写成科学记数法并提取指数部分，若指数部分大于 `maxLog`，则将其设为
 `maxLog`，并与系数相乘后作为返回值。这样处理的好处是返回值的增长状态将与输入值的保持一致（不算突变点）。

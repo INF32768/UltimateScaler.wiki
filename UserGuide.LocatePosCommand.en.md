@@ -49,7 +49,7 @@ That is: **find the smallest integer coordinate `i` such that the value after re
     the reposition for each axis (X, Y, Z) are completely independent, with no correlation between them. Forcing the
     computation into a 3D tuple would introduce unnecessary redundancy and confusion. If you need results for multiple
     axes, execute the command separately for each axis.
-> - When the **BigInteger Rewrite** feature is enabled in the configuration, this command is no longer necessary, as
+> - When **High Precision Mode** is enabled in the configuration, this command is no longer necessary, as
     world coordinates can then be computed directly using the formula `(Sample Coordinate - shift) / scale`. This
     command is designed specifically for scenarios where that feature is not enabled.
 
