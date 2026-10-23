@@ -7,8 +7,8 @@ roadmap is dynamically adjusted based on community feedback and project progress
 
 ## 🎯 Version Vision
 
-- v0.x (current): **Stable & Expand**. The core goal is to complete the dev stream refactoring and porting down to major
-  historical releases.
+- v0.x (current): **Stable & Expand**. The dev stream refactoring is complete; the focus is now on keeping up with the
+  latest Minecraft versions and porting down to major historical releases.
 - v1.0 (future): **"Precision Revolution"**. Completely rewrite the terrain generator with BigInteger/BigDecimal to
   achieve mathematically perfect accuracy while supporting offsets for all generated features (structures, features,
   etc.).

@@ -1,10 +1,17 @@
 **English** | [简体中文](Project.Refactoring.zh)
 
-# Refactoring in Progress: Modernizing the Project
+# Refactoring Complete: Modernizing the Project
 
-This document records the comprehensive refactoring plan for the Ultimate Scaler project starting from **November
-2025**. The goal is to upgrade the project from a personal project to a **modern, sustainable, and collaborative open
-ecosystem compliant with current software development standards**.
+> **✅ Refactoring completed (October 2026).** The planned refactoring scope is complete and was released with
+> **Ultimate Scaler 0.4.0**. The project now uses the modern Fabric toolchain and mojmap, a V4 configuration system with
+> a rebuilt configuration screen, automated CI/CD, and the new documentation and collaboration workflow. Automated
+> smoke tests and removal of the legacy configuration screen remain follow-up work. See the
+> [0.4.0 changelog](https://github.com/INF32768/UltimateScaler/blob/main/CHANGELOG.md) for the full list of changes, and
+> the [configuration reference](UserGuide.Configuration.en) for the new configuration system.
+
+This document records the comprehensive refactoring of the Ultimate Scaler project from **November 2025** to
+**October 2026**. The goal was to upgrade the project from a personal project to a **modern, sustainable, and
+collaborative open ecosystem compliant with current software development standards**.
 
 ## 🎯 Motivation and Goals for Refactoring
 
@@ -26,12 +33,12 @@ ecosystem compliant with current software development standards**.
 
 ## 📋 Scope and Core Tasks of Refactoring
 
-| Module                                            | Status                  | Details/Subtasks                                                                                                                                                     |
-|:--------------------------------------------------|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **1. Version Control and Collaboration Workflow** | **Completed**           | - [x] Establish semantic commit and versioning standards<br>- [x] Adopt trunk-based development branching strategy<br>- [ ] Create Issues and Pull Request templates |
-| **2. Continuous Integration and Delivery**        | **Basically Completed** | - [x] Set up basic CI (AppVeyor)<br>- [x] Implement automatic release<br>- [x] Implement nightly builds<br>- [ ] Integrate automated testing (temporarily put aside) |
-| **3. Project Documentation and Community**        | **Completed**           | - [x] Refactor README.md<br>- [x] Create Wiki homepage and this page<br>- [x] Write CONTRIBUTING.md<br>- [x] Create a contributor list                               |
-| **4. Code Quality and Architecture**              | **In Progress**         | - [ ] Add doc comments for core code<br>- [ ] Replace obfuscation maps<br>- [ ] Standardize dependency management (Gradle)<br>- [ ] Reorganize configuration menu    |
+| Module | Status | Details/Subtasks |
+|:-------|:-------|:-----------------|
+| **1. Version Control and Collaboration Workflow** | **Completed**                         | - [x] Establish semantic commit and versioning standards<br>- [x] Adopt trunk-based development branching strategy<br>- [x] Create Issue templates and document the Pull Request flow |
+| **2. Continuous Integration and Delivery**        | **Completed**                         | - [x] Set up basic CI (AppVeyor)<br>- [x] Implement automatic release<br>- [x] Implement nightly builds<br>- [ ] Integrate automated testing (temporarily deferred) |
+| **3. Project Documentation and Community**        | **Completed**                         | - [x] Refactor README.md<br>- [x] Create Wiki homepage and this page<br>- [x] Write CONTRIBUTING.md<br>- [x] Create a contributor list                               |
+| **4. Code Quality and Architecture**              | **Completed**                         | - [x] Add doc comments for core code<br>- [x] Replace obfuscation maps<br>- [x] Standardize dependency management (Gradle)<br>- [x] Reorganize configuration menu    |
 
 ## 💠 Background of the Refactoring
 

@@ -32,8 +32,8 @@ showTerrainPos = true
 publicTerrainPos = true
 
 [worldGen.reposition]
-shift = [0, 0, 0]
-scale = [1, 1, 1]
+shift = ["0", "0", "0"]
+scale = ["1", "1", "1"]
 extendedYAxisEffect = false
 highPrecisionMode = false
 
@@ -150,19 +150,19 @@ expandDatapackValueRange = true
 
 ### 重定位
 
-`shift` 和 `scale` 都是恰好包含三个数字的数组，分别对应 X、Y、Z 轴。
+`shift` 和 `scale` 都是恰好包含三个十进制值的数组，分别对应 X、Y、Z 轴。在配置文件中，它们以带引号的字符串保存，例如 `["0", "0", "0"]`。这些引号是有意保留的：这样可以让模组保留 `BigDecimal` 的精度，而不是让 TOML 解析器先经过 `Long` 或 `Double` 转换。旧版 V4 文件中不带引号的数组仍然可以读取，模组会在解析前自动为它们补上引号。
 
 - `worldGen.reposition.shift` —— **偏移 (X, Y, Z)**
-    - 类型：3 个十进制数组成的数组（`BigDecimal[3]`）
-    - 默认值：`[0, 0, 0]`
+    - 类型：3 个十进制字符串组成的数组（加载后为 `BigDecimal[3]`）
+    - 默认值：`["0", "0", "0"]`
 
-  将世界生成平移指定的距离，单位为方块。三个元素分别对应 X、Y、Z 轴（在配置界面中从上到下）。每个元素都可以填写普通数字（如 `123.123`）或科学计数法（如 `1.23e4`）。
+  将世界生成平移指定的距离，单位为方块。三个元素分别对应 X、Y、Z 轴（在配置界面中从上到下）。在配置界面中，每个元素都可以填写普通数字（如 `123.123`）或科学计数法（如 `1.23e4`）。
 
   详细说明请参阅[世界生成重定位功能详解](UserGuide.WorldgenReposition.zh)。
 
 - `worldGen.reposition.scale` —— **缩放 (X, Y, Z)**
-    - 类型：3 个十进制数组成的数组（`BigDecimal[3]`）
-    - 默认值：`[1, 1, 1]`
+    - 类型：3 个十进制字符串组成的数组（加载后为 `BigDecimal[3]`）
+    - 默认值：`["1", "1", "1"]`
 
   以世界原点为中心，将世界生成缩放指定的倍数。三个元素分别对应 X、Y、Z 轴（在配置界面中从上到下），支持的格式与 `shift` 相同。
 
@@ -340,8 +340,8 @@ V2 和 V3 配置文件会自动迁移到 V4。V2 文件为 `config/ultimatescale
 | `optionMenuKeyCode` + `optionMenuModifierValue` | `general.configScreenKeybind` | 打包为 `(keyCode << 3) \| modifier`。 |
 | `showTerrainPos` | `general.showTerrainPos` | |
 | `publicTerrainPos` | `general.publicTerrainPos` | |
-| `globalBigDecimalOffset` | `worldGen.reposition.shift` | |
-| `globalBigDecimalScale` | `worldGen.reposition.scale` | |
+| `globalBigDecimalOffset` | `worldGen.reposition.shift` | V4 中保存为带引号的十进制字符串；旧版不带引号的数组会自动转换。 |
+| `globalBigDecimalScale` | `worldGen.reposition.scale` | 规则同上。 |
 | `bigIntegerRewrite` | `worldGen.reposition.highPrecisionMode` | |
 | `extraYOffset` | `worldGen.reposition.extendedYAxisEffect` | |
 | `replaceDefaultFluid` + `replaceDefaultFluidBlock` | `worldGen.fluidReplace.defaultFluid` | 旧开关关闭时为空字符串，否则为旧的方块 ID。 |

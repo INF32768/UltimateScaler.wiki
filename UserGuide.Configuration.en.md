@@ -40,8 +40,8 @@ showTerrainPos = true
 publicTerrainPos = true
 
 [worldGen.reposition]
-shift = [0, 0, 0]
-scale = [1, 1, 1]
+shift = ["0", "0", "0"]
+scale = ["1", "1", "1"]
 extendedYAxisEffect = false
 highPrecisionMode = false
 
@@ -175,21 +175,24 @@ subcategories: **Reposition**, **Fluid Replacement**, and **Far Lands Control**.
 
 ### Reposition
 
-Both `shift` and `scale` are arrays of exactly three numbers, corresponding to the X, Y, and Z axes.
+Both `shift` and `scale` are arrays of exactly three decimal values, corresponding to the X, Y, and Z axes. In the
+file they are stored as quoted strings, for example `["0", "0", "0"]`. The quotes are intentional: they let the mod
+preserve `BigDecimal` precision instead of letting the TOML parser convert the values through `Long` or `Double`.
+Unquoted arrays from older V4 files are still accepted and are quoted automatically before parsing.
 
 - `worldGen.reposition.shift` — **Shift (X, Y, Z)**
-    - Type: array of 3 decimal numbers (`BigDecimal[3]`)
-    - Default: `[0, 0, 0]`
+    - Type: array of 3 decimal strings (`BigDecimal[3]` after loading)
+    - Default: `["0", "0", "0"]`
 
   Translates world generation by the specified distance, in blocks. The three elements correspond to the X, Y, and Z
-  axes (top to bottom in the GUI). Each element accepts a plain number (e.g., `123.123`) or scientific notation (e.g.,
-  `1.23e4`).
+  axes (top to bottom in the GUI). In the GUI, each element accepts a plain number (e.g., `123.123`) or scientific
+  notation (e.g., `1.23e4`).
 
   For details, see [Worldgen Reposition Explanation](UserGuide.WorldgenReposition.en).
 
 - `worldGen.reposition.scale` — **Scale (X, Y, Z)**
-    - Type: array of 3 decimal numbers (`BigDecimal[3]`)
-    - Default: `[1, 1, 1]`
+    - Type: array of 3 decimal strings (`BigDecimal[3]` after loading)
+    - Default: `["1", "1", "1"]`
 
   Scales world generation by the specified factor, centered on the world origin. The three elements correspond to the
   X, Y, and Z axes (top to bottom in the GUI). The accepted formats are the same as for `shift`.
@@ -424,8 +427,8 @@ file is kept so the migration can be retried on the next load.
 | `optionMenuKeyCode` + `optionMenuModifierValue` | `general.configScreenKeybind` | Packed as `(keyCode << 3) \| modifier`. |
 | `showTerrainPos` | `general.showTerrainPos` | |
 | `publicTerrainPos` | `general.publicTerrainPos` | |
-| `globalBigDecimalOffset` | `worldGen.reposition.shift` | |
-| `globalBigDecimalScale` | `worldGen.reposition.scale` | |
+| `globalBigDecimalOffset` | `worldGen.reposition.shift` | Stored as quoted decimal strings in V4; unquoted legacy arrays are converted automatically. |
+| `globalBigDecimalScale` | `worldGen.reposition.scale` | Same rule as above. |
 | `bigIntegerRewrite` | `worldGen.reposition.highPrecisionMode` | |
 | `extraYOffset` | `worldGen.reposition.extendedYAxisEffect` | |
 | `replaceDefaultFluid` + `replaceDefaultFluidBlock` | `worldGen.fluidReplace.defaultFluid` | Empty if the old toggle was off; otherwise the old block ID. |

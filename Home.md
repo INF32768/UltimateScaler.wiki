@@ -5,8 +5,9 @@
 Welcome to Ultimate Scaler's Knowledge Bases and Resource Center. This wiki is intended to provide all the technical
 information about this mod and to be a reference for **the far lands and distance effects in Minecraft**.
 
-> Tip: This project is in the process of **🛠️ refactoring**. We're modernizing our codebase and collaboration processes
-> to build a more robust and open project ecosystem. [Click here for details on refactoring](Project.Refactoring.zh)
+> Tip: This project has completed a major **🛠️ refactoring**. We modernized the codebase, build chain, configuration
+> system, and collaboration processes to build a more robust and open project ecosystem.
+> [Click here for details on the refactoring](Project.Refactoring.en)
 
 ---
 
@@ -29,8 +30,8 @@ information about this mod and to be a reference for **the far lands and distanc
 
 ### Project Management and Planning
 
-- [Refactoring in Progress](Project.Refactoring.en) - Detailed plans, progress, and roadmap for modernizing the current
-  project
+- [Refactoring Complete](Project.Refactoring.en) - Record of the completed refactoring: goals, scope, outcomes, and
+  follow-up work
 - [Update Roadmap](Project.Roadmap.en) - Future version update plans for the project
 
 ### Minecraft Reference Materials
