@@ -227,10 +227,10 @@ expandDatapackValueRange = true
   |----|--------------|------|--------------|----------------------------------------|
   | `BETA` | Beta 1.7.3 前 | Java 版 Infdev 20100327 至 Beta 1.7.3 以及基岩版的“经典的”边境之地位置。 | 2<sup>31</sup> | 12550824 |
   | `RELEASE` | Beta 1.8 ~ 1.13.2 | Java 版 Beta 1.8 至正式版 1.13.2 的边境之地位置。 | 2<sup>63</sup> | <span title="53905378859530568">5.3905e+16</span> |
-  | `DEFAULT` | 默认 | Java 版 1.14 至今的边境之地位置。可以通过 `customDivisor` 自定义除数。 | 2<sup>88</sup> | <span title="1808764368955220359643137">1.8088e+24</span> |
+  | `DEFAULT` | 默认 | Java 版 1.14 至今的边境之地位置。可以通过 `customDivisor` 修改除数。 | 2<sup>88</sup> | <span title="1808764368955220359643137">1.8088e+24</span> |
   | `REMOVED` | 移除 | 移除传统意义上的边境之地和所有噪声溢出。 | 2<sup>1024</sup> | N/A |
 
-  > 旧版的 `CUSTOM` 值已不存在。要自定义边境之地位置，请选择 `DEFAULT` 并修改 `customDivisor`；选择 `DEFAULT` 时，配置界面会显示除数输入框。`customDivisor` 为 `33554432` 时，行为与原版 1.14+ 一致。旧版 V3 配置中的 `CUSTOM` 会迁移为 `DEFAULT`，并保留原来的除数；旧版 V3 配置中的 `DEFAULT` 会迁移为 `DEFAULT`，除数为 `33554432`。
+  > 旧版的 `CUSTOM` 值已不存在。它之所以被移除，是因为它带有误导性：它并不能把边境之地移动到任意指定位置，而是修改 `maintainPrecision` 的除数，在改变地形生成行为的同时，使边境之地作为连带结果发生移动。需要调整这一行为的高级用户，仍然可以在选择 `DEFAULT` 后修改 `customDivisor`；`customDivisor` 为 `33554432` 时，行为与原版 1.14+ 一致。旧版 V3 配置中的 `CUSTOM` 会迁移为 `DEFAULT`，并保留原来的除数；旧版 V3 配置中的 `DEFAULT` 会迁移为 `DEFAULT`，除数为 `33554432`。
 
   选择 `DEFAULT` 时，各层边境之地的位置为 `(2^63 * 除数 + 2^31) / 坐标比例`，其中“除数”就是 `customDivisor`。若除数小于 2^9、大于 2^32 或不是 2 的整数倍，都会影响正常地形生成。
 
@@ -241,7 +241,7 @@ expandDatapackValueRange = true
     - 默认值：`33554432`（在 TOML 文件中写作 `3.3554432E7`）
     - 显示条件：`farLandsPos == "DEFAULT"`
 
-  `maintainPrecision` 方法使用的除数。配置界面显示为 `33554432`，TOML 文件则把这个 double 值写作 `3.3554432E7`。当 `farLandsPos` 为 `DEFAULT` 时，修改该值可以在保持“默认”算法的同时移动边境之地的位置。旧版的 `CUSTOM` 选项等价于 `DEFAULT` 加上一个非默认的除数。
+  `maintainPrecision` 方法使用的除数。配置界面显示为 `33554432`，TOML 文件则把这个 double 值写作 `3.3554432E7`。修改该值会改变方法的行为，也可能影响正常地形生成，因此它并不是一个直接“把边境之地移动到指定位置”的选项。`customDivisor` 为 `33554432` 时，行为与原版 1.14+ 一致。旧版的 `CUSTOM` 选项等价于 `DEFAULT` 加上一个非默认的除数。
 
   在 V2/V3 中，该字段名为 `maintainPrecisionCustomDivisor`。
 

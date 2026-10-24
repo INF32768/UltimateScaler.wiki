@@ -272,13 +272,14 @@ leaving Air selected writes `"minecraft:air"`.
   |-------|----------|-------------|----------------------------|-------------------------------------------|
   | `BETA` | Pre Beta 1.7.3 | The "classic" Far Lands position from Java Edition Infdev 20100327 to Beta 1.7.3, as well as Bedrock Edition. | 2<sup>31</sup> | 12550824 |
   | `RELEASE` | Beta 1.8 ~ 1.13.2 | The Far Lands position from Java Edition Beta 1.8 to 1.13.2. | 2<sup>63</sup> | <span title="53905378859530568">5.3905e+16</span> |
-  | `DEFAULT` | Default | The Far Lands position from Java Edition 1.14 onwards. The divisor can be customized with `customDivisor`. | 2<sup>88</sup> | <span title="1808764368955220359643137">1.8088e+24</span> |
+  | `DEFAULT` | Default | The Far Lands position from Java Edition 1.14 onwards. The divisor can be changed with `customDivisor`. | 2<sup>88</sup> | <span title="1808764368955220359643137">1.8088e+24</span> |
   | `REMOVED` | Removed | Removes the traditional Far Lands and all noise overflow. | 2<sup>1024</sup> | N/A |
 
-  > The old `CUSTOM` value no longer exists. To customize the Far Lands position, select `DEFAULT` and change
-  > `customDivisor`; the divisor field is shown when `DEFAULT` is selected. A `customDivisor` of `33554432` reproduces
-  > the vanilla 1.14+ behavior. Old V3 configurations with `CUSTOM` migrate to `DEFAULT` with the old divisor preserved;
-  > old V3 `DEFAULT` configurations migrate to `DEFAULT` with `33554432`.
+  > The old `CUSTOM` value no longer exists. It was misleading: it did not move the Far Lands to an arbitrary chosen
+  > position, but changed the `maintainPrecision` divisor, altering terrain generation and shifting the Far Lands as
+  > a side effect. Advanced users can still change `customDivisor` while `DEFAULT` is selected; a `customDivisor` of
+  > `33554432` reproduces the vanilla 1.14+ behavior. Old V3 configurations with `CUSTOM` migrate to `DEFAULT` with
+  > the old divisor preserved; old V3 `DEFAULT` configurations migrate with `33554432`.
 
   For `DEFAULT`, the position of the various Far Lands layers is
   `(2^63 * divisor + 2^31) / coordinate scale`, where `divisor` is `customDivisor`. If the divisor is less than 2^9,
@@ -293,8 +294,10 @@ leaving Air selected writes `"minecraft:air"`.
     - Shown when: `farLandsPos == "DEFAULT"`
 
   The divisor used by the `maintainPrecision` method. The GUI displays it as `33554432`; the TOML file writes the
-  double value as `3.3554432E7`. If `farLandsPos` is `DEFAULT`, changing this value moves the Far Lands while keeping
-  the "default" algorithm. The old `CUSTOM` option is equivalent to `DEFAULT` plus a non-default divisor.
+  double value as `3.3554432E7`. Changing it alters the method's behavior and can also affect normal terrain
+  generation, so it is not a direct "move the Far Lands to a chosen position" control. A `customDivisor` of
+  `33554432` reproduces the vanilla 1.14+ behavior. The old `CUSTOM` option is equivalent to `DEFAULT` plus a
+  non-default divisor.
 
   In V2/V3 this field was called `maintainPrecisionCustomDivisor`.
 

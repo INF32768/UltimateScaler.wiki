@@ -90,7 +90,8 @@ public static double maintainPrecision(double value) {
 
 - `DEFAULT`：维持原有 1.14+ 实现。除数不再硬编码，而是从
   `config.worldGen.farLandsControl.customDivisor`（下文简称 `divisor`）读取；默认值 `33554432` 可复现原有行为。旧版的
-  `CUSTOM` 选项已被移除，选择 `DEFAULT` 并修改 `divisor` 就等同于旧版的 `CUSTOM`。
+  `CUSTOM` 选项已被移除，选择 `DEFAULT` 并修改 `divisor` 就等同于旧版的 `CUSTOM`。需要注意，这是一个会改变地形生成
+  行为的高级参数，并不是精确指定边境之地位置的选项。
 
   修改后，方法仍具有原有功能，数学上等价于 `mod(value-divisor/2, divisor)-divisor/2`，但参数取值上限变为 2^63 * `divisor` +
   2^31。此外，`divisor` 过大、过小或不是 2 的整数倍都会对正常地形生成造成影响，请看下文：

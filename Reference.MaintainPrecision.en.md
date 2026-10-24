@@ -111,7 +111,8 @@ referred to as the "parameter upper limit" below) without affecting normal terra
 - `DEFAULT`: Maintains the original 1.14+ implementation. The divisor is read from
   `config.worldGen.farLandsControl.customDivisor` (hereafter referred to as `divisor`) instead of being hardcoded. The
   default value `33554432` reproduces the original behavior. The old `CUSTOM` option has been removed: selecting
-  `DEFAULT` and changing `divisor` is the equivalent.
+  `DEFAULT` and changing `divisor` is the equivalent. Note that this is an advanced parameter that changes terrain
+  generation behavior; it is not a precise "Far Lands position" control.
 
   After modification, the method retains its original functionality, mathematically equivalent to
   `mod(value-divisor/2, divisor)-divisor/2`, but the parameter upper limit becomes 2^63 * `divisor` + 2^31.
