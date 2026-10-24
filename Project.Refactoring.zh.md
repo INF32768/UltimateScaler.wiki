@@ -5,7 +5,7 @@
 > **✅ 重构已于 2026 年 10 月完成。** 计划中的重构范围已经完成，并随 **Ultimate Scaler 0.4.0** 发布。项目现在使用现代
 > Fabric 工具链和 mojmap、V4 配置系统与重写的配置界面，并建立了自动化 CI/CD、新的文档与协作流程。自动化冒烟测试和
 > 旧配置界面的移除仍作为后续工作。完整变更列表见
-> [0.4.0 更新日志](https://github.com/INF32768/UltimateScaler/blob/main/CHANGELOG.zh.md)，新配置系统的详细说明见
+> [0.4.0 更新日志](https://github.com/INF32768/UltimateScaler/blob/main/docs/CHANGELOG_CN.md)，新配置系统的详细说明见
 > [配置全解](UserGuide.Configuration.zh)。
 
 本文档记录了 Ultimate Scaler 项目自 **2025 年 11 月** 至 **2026 年 10 月** 的全面重构过程。此举旨在将项目从一个个人项目，升级为一个
